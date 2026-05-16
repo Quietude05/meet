@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebula Meet</title>
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <style>
+        body {
+            background: #0a0a0c;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        #video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 1200px;
+            margin-top: 20px;
+        }
+        video {
+            width: 100%;
+            border-radius: 15px;
+            background: #1a1a1e;
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.1);
+            transform: scaleX(-1); /* Mirror effect */
+        }
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            display: flex;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        button {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .join-btn { background: #00ffc8; color: #000; }
+        .id-display { margin-top: 10px; color: #888; font-family: monospace; }
+    </style>
+</head>
+<body>
+
+    <h2>Nebula Meet</h2>
+    <div id="my-id" class="id-display">Connecting...</div>
+    
+    <div id="video-grid"></div>
+
+    <div class="controls">
+        <input type="text" id="remote-id" placeholder="Enter Friend's ID">
+        <button class="join-btn" onclick="connectToPeer()">Call Peer</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
